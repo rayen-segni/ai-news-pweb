@@ -319,13 +319,10 @@ mark {
 /* ---------- 5. Section éditorial et chiffres géants ---------- */
 
 .edito {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 56px;
     padding-top: 72px;
-}
-
-.edito-texte {
-    flex: 3;
 }
 
 .edito-texte p {
@@ -357,7 +354,6 @@ mark {
 
 /* Colonne des chiffres géants */
 .chiffres {
-    flex: 2;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -397,7 +393,11 @@ mark {
 
 /* Encadré « quatre mots à ne pas confondre » */
 .encadre {
-    margin-top: 48px;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 860px;
+    justify-self: center;
+    margin: 0;
     padding: 28px 32px;
     background-color: #E6DCC8;
     border: 2px solid #1B1A17;
@@ -731,11 +731,14 @@ details p {
     }
 
     .couverture,
-    .edito,
     .etats,
     .colophon-colonnes {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .edito {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .couverture-image {
