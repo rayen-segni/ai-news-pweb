@@ -30,10 +30,6 @@ Les trois dossiers sont accessibles depuis le sommaire de la page d'accueil. Une
 └── sitemap.xml                Sitemap XML des quatre pages
 ```
 
-## Droit d'auteur
-
-Le projet et ses contenus originaux sont protégés par le droit d'auteur. Aucune réutilisation, reproduction, modification ou distribution n'est autorisée sans l'accord écrit préalable des auteurs. Voir `LICENSE`. La police Caveat est soumise à sa licence SIL OFL distincte.
-
 ## Référencement
 
 Les quatre pages disposent d'une balise `meta description`. Le sitemap est disponible à l'adresse [https://main-oeuvre-ai.netlify.app/sitemap.xml](https://main-oeuvre-ai.netlify.app/sitemap.xml) et le fichier `robots.txt` le référence.
@@ -44,4 +40,7 @@ Si le domaine du site change, mettre à jour les URL dans `sitemap.xml` et la li
 
 Le site est publié sur Netlify. Pour déployer une copie, envoyer le contenu de ce dossier sur un hébergeur de sites statiques en conservant la structure des répertoires.
 
-# ai-news-pweb
+## Droit d'auteur
+
+Le projet et ses contenus originaux sont protégés par le droit d'auteur. Aucune réutilisation, reproduction, modification ou distribution n'est autorisée sans l'accord écrit préalable des auteurs. Voir `LICENSE`. La police Caveat est soumise à sa licence SIL OFL distincte.
+

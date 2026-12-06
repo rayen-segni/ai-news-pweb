@@ -1,0 +1,1022 @@
+/* =========================================================
+   MAIN D'ŒUVRE — Feuille de style de la page d'accueil
+   Fichier : style-index.css
+   ---------------------------------------------------------
+   Identité : un magazine papier.
+   - Georgia (serif)      = la voix du journaliste
+   - Courier New (mono)   = la voix de la machine
+   - Caveat (manuscrite)  = la voix de la main humaine (rouge)
+
+   Palette :
+   Papier   #F2EDE4   Encre       #1B1A17   Correcteur #D9381E
+   Archive  #E6DCC8   Gris cendre #8C8579   Surligneur #F2C230
+   Carbone  #1F6F5C   Kraft       #CDBFA6
+
+   Sommaire du fichier :
+   1. Police locale et réglages de base
+   2. Éléments communs (folio, annotations, tampon, découpe)
+   3. En-tête : la couverture
+   4. Navigation : le sommaire
+   5. Section éditorial et chiffres géants
+   6. Section des trois états du travail
+   7. Section du registre (tableau)
+   8. Pied de page : le colophon
+   9. Animations (@keyframes)
+   10. Media queries (responsive et accessibilité)
+   11. Ajouts : machine à écrire, bandeau défilant, chronologie tunisienne
+   ========================================================= */
+
+
+/* ---------- 1. Police locale et réglages de base ---------- */
+
+/* Police manuscrite Caveat (licence libre OFL), stockée dans le dossier fonts */
+@font-face {
+    font-family: "Caveat";
+    src: url("fonts/caveat.woff2") format("woff2");
+}
+
+/* Le box-sizing inclut padding et bordure dans la largeur des boîtes */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* défilement doux vers les ancres */
+}
+
+body {
+    margin: 0;
+    background-color: #F2EDE4;
+    color: #1B1A17;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%; /* une image ne dépasse jamais son conteneur */
+    display: block;
+}
+
+a {
+    color: #1B1A17;
+}
+
+/* Lien survolé ou sélectionné au clavier : la couleur de la main humaine */
+a:hover,
+a:focus {
+    color: #D9381E;
+}
+
+/* Contour bien visible pour la navigation au clavier */
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #D9381E;
+    outline-offset: 3px;
+}
+
+/* Conteneur centré qui limite la largeur de lecture */
+.conteneur {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+
+/* ---------- 2. Éléments communs ---------- */
+
+/* Folio : la petite ligne en haut de chaque page d'un magazine */
+.folio {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 32px;
+    border-bottom: 1px solid #1B1A17;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Annotation manuscrite : la voix humaine, toujours en rouge */
+.annotation {
+    font-family: "Caveat", "Segoe Print", cursive;
+    color: #D9381E;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+/* Étiquette en style machine à écrire */
+.etiquette {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Tampon encré, légèrement penché */
+.tampon {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 4px double #D9381E;
+    color: #D9381E;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transform: rotate(-8deg);
+}
+
+/* Séparateur « découper ici » avec un ciseau ajouté en CSS */
+.decoupe {
+    position: relative;
+    border: none;
+    border-top: 2px dashed #1B1A17;
+    margin: 64px 0;
+}
+
+.decoupe::before {
+    content: "✂";
+    position: absolute;
+    top: -16px;
+    left: 24px;
+    padding: 0 8px;
+    background-color: #F2EDE4;
+    font-size: 22px;
+}
+
+/* Surligneur : la balise <mark> ressemble à un vrai coup de Stabilo */
+mark {
+    background-color: #F2C230;
+    color: #1B1A17;
+    padding: 0 4px;
+}
+
+/* Titres de section : un numéro « machine » suivi d'un titre serif */
+.titre-section {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    font-weight: normal;
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 32px 0;
+}
+
+.titre-section .numero {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 16px;
+    color: #D9381E;
+}
+
+
+/* ---------- 3. En-tête : la couverture ---------- */
+
+.couverture {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+}
+
+.couverture-texte {
+    flex: 3;
+}
+
+.couverture-image {
+    flex: 2;
+    position: relative; /* sert de repère à l'annotation positionnée */
+    margin: 0;
+}
+
+/* Le grand titre du magazine */
+.couverture h1 {
+    margin: 0;
+    font-size: 120px;
+    font-weight: normal;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: -3px;
+}
+
+/* La ligature « Œ » mise en valeur en rouge */
+.couverture h1 span {
+    color: #D9381E;
+}
+
+.couverture .sous-titre {
+    margin: 16px 0 32px 0;
+    font-size: 22px;
+}
+
+/* Les « titres de une » de la couverture */
+.titres-une {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #1B1A17;
+}
+
+.titres-une li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1B1A17;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+}
+
+.couverture-image img {
+    border: 2px solid #1B1A17;
+    filter: grayscale(100%); /* l'image est en noir et blanc... */
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+/* ...et la couleur revient au survol : l'humain redonne vie à l'image */
+.couverture-image:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.02);
+}
+
+.couverture-image figcaption {
+    margin-top: 8px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+/* L'annotation manuscrite posée au-dessus de l'image */
+.couverture-image .annotation {
+    position: absolute;
+    top: -34px;
+    right: 0;
+    transform: rotate(-6deg);
+}
+
+/* Le tampon de la couverture, posé sur le coin de l'image */
+.couverture-image .tampon {
+    position: absolute;
+    left: -24px;
+    bottom: 64px;
+    background-color: #F2EDE4;
+    animation: tamponner 0.7s ease-out 0.4s both;
+}
+
+
+/* ---------- 4. Navigation : le sommaire ---------- */
+
+.sommaire {
+    background-color: #1B1A17;
+    color: #F2EDE4;
+}
+
+.sommaire ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    margin: 0 auto;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.sommaire li {
+    flex: 1;
+}
+
+/* Chaque lien est une ligne de sommaire : titre ..... page */
+.sommaire a {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #F2EDE4;
+    text-decoration: none;
+    font-size: 19px;
+}
+
+.sommaire .points {
+    flex: 1;
+    border-bottom: 2px dotted #8C8579;
+}
+
+.sommaire .page {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
+}
+
+.sommaire a:hover,
+.sommaire a:focus {
+    color: #F2C230;
+}
+
+.sommaire a:hover .points {
+    border-bottom-color: #F2C230;
+}
+
+
+/* ---------- 5. Section éditorial et chiffres géants ---------- */
+
+.edito {
+    display: flex;
+    gap: 56px;
+    padding-top: 72px;
+}
+
+.edito-texte {
+    flex: 3;
+}
+
+.edito-texte p {
+    max-width: 640px;
+}
+
+/* Lettrine : la première lettre du premier paragraphe, en très grand */
+.edito-texte .chapeau::first-letter {
+    float: left;
+    font-size: 92px;
+    line-height: 0.8;
+    padding: 8px 12px 0 0;
+    color: #D9381E;
+}
+
+.chapeau {
+    font-size: 21px;
+}
+
+/* Une phrase forte mise en exergue, comme dans un magazine */
+.exergue {
+    margin: 40px 0;
+    padding-left: 24px;
+    border-left: 6px solid #F2C230;
+    font-size: 28px;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+/* Colonne des chiffres géants */
+.chiffres {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.chiffre {
+    border-top: 2px solid #1B1A17;
+    padding-top: 12px;
+}
+
+.chiffre strong {
+    display: block;
+    font-size: 88px;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+/* Le deuxième chiffre est rouge et décalé pour casser la symétrie */
+.chiffre:nth-child(2) strong {
+    color: #D9381E;
+    margin-left: 32px;
+}
+
+.chiffre p {
+    margin: 8px 0 0 0;
+    font-size: 16px;
+}
+
+.chiffre small {
+    display: block;
+    margin-top: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    color: #8C8579;
+}
+
+/* Encadré « quatre mots à ne pas confondre » */
+.encadre {
+    margin-top: 48px;
+    padding: 28px 32px;
+    background-color: #E6DCC8;
+    border: 2px solid #1B1A17;
+    box-shadow: 8px 8px 0 #1B1A17; /* ombre pleine, effet papier découpé */
+}
+
+.encadre h3 {
+    margin: 0 0 16px 0;
+    font-weight: normal;
+}
+
+.encadre dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin: 0;
+}
+
+.encadre div {
+    flex: 1 1 220px;
+}
+
+.encadre dt {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.encadre dd {
+    margin: 4px 0 0 0;
+    font-size: 16px;
+}
+
+
+/* ---------- 6. Section des trois états du travail ---------- */
+
+.etats-intro {
+    max-width: 620px;
+    margin: 0 0 40px 0;
+}
+
+/* Trois bandes de hauteurs différentes, alignées en bas : une frise */
+.etats {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.etat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 2px solid #1B1A17;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.etat:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 0 #1B1A17;
+}
+
+/* Chaque état a sa matière : archive, surligneur, brouillon */
+.etat-disparition {
+    background-color: #E6DCC8;
+    min-height: 420px;
+}
+
+.etat-transformation {
+    background-color: #F2C230;
+    min-height: 520px;
+}
+
+.etat-emergence {
+    background-color: #F2EDE4;
+    border-style: dashed;
+    border-color: #1F6F5C;
+    min-height: 470px;
+}
+
+.etat h3 {
+    margin: 8px 0;
+    font-size: 28px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.etat img {
+    margin-top: auto; /* pousse l'image tout en bas de la bande */
+    border: 2px solid #1B1A17;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.etat:hover img {
+    filter: grayscale(0%);
+}
+
+.etat p {
+    font-size: 16px;
+}
+
+.etat a {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+
+/* ---------- 7. Section du registre (tableau) ---------- */
+
+/* Le conteneur permet de faire défiler le tableau sur petit écran */
+.table-conteneur {
+    overflow-x: auto;
+    border: 2px solid #1B1A17;
+}
+
+.registre {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    background-color: #F2EDE4;
+}
+
+.registre caption {
+    caption-side: bottom;
+    padding: 12px;
+    text-align: left;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    color: #8C8579;
+}
+
+.registre th,
+.registre td {
+    padding: 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #8C8579;
+}
+
+.registre thead th {
+    background-color: #1B1A17;
+    color: #F2EDE4;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: normal;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Les en-têtes de ligne (nom de la catégorie) */
+.registre tbody th {
+    font-weight: normal;
+    font-size: 21px;
+    font-style: italic;
+    width: 22%;
+}
+
+/* Une ligne sur deux est teintée comme un vieux registre */
+.registre tbody tr:nth-child(even) {
+    background-color: #E6DCC8;
+}
+
+/* Au survol, la ligne est surlignée */
+.registre tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.registre tbody tr:hover {
+    background-color: #F2C230;
+}
+
+/* Petite pastille de couleur avant chaque catégorie */
+.registre tbody th::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    border: 2px solid #1B1A17;
+}
+
+.registre tr.ligne-disparition th::before {
+    background-color: #8C8579;
+}
+
+.registre tr.ligne-transformation th::before {
+    background-color: #F2C230;
+}
+
+.registre tr.ligne-emergence th::before {
+    background-color: #1F6F5C;
+}
+
+/* Le lien vers le dossier : la flèche avance au survol */
+.lien-dossier {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.lien-dossier::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.lien-dossier:hover::after {
+    transform: translateX(6px);
+}
+
+/* Bloc repliable « Comment lire ce registre ? » (HTML natif, sans JavaScript) */
+details {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-left: 4px solid #D9381E;
+    background-color: #E6DCC8;
+}
+
+summary {
+    cursor: pointer;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+}
+
+details p {
+    margin-bottom: 0;
+    font-size: 16px;
+}
+
+
+/* ---------- 8. Pied de page : le colophon ---------- */
+
+.colophon {
+    margin-top: 96px;
+    padding: 56px 0 32px 0;
+    background-color: #1B1A17;
+    color: #F2EDE4;
+}
+
+.colophon-colonnes {
+    display: flex;
+    gap: 48px;
+}
+
+.colophon-colonnes > div {
+    flex: 1;
+}
+
+.colophon h2 {
+    margin: 0 0 16px 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F2C230;
+}
+
+.colophon ul,
+.colophon ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.colophon li {
+    margin-bottom: 10px;
+}
+
+.colophon a {
+    color: #F2EDE4;
+}
+
+.colophon a:hover,
+.colophon a:focus {
+    color: #F2C230;
+}
+
+.colophon .signature {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #8C8579;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+}
+
+.colophon .annotation {
+    color: #F2C230;
+}
+
+
+/* ---------- 9. Animations (@keyframes) ---------- */
+
+/* Le tampon « se pose » sur la page : il arrive grand puis s'écrase */
+@keyframes tamponner {
+    0% {
+        opacity: 0;
+        transform: scale(2.5) rotate(-8deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(0.95) rotate(-8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-8deg);
+    }
+}
+
+
+/* ---------- 10. Media queries ---------- */
+
+/* Grands écrans : on agrandit un peu le texte */
+@media (min-width: 1400px) {
+    body {
+        font-size: 19px;
+    }
+
+    .couverture h1 {
+        font-size: 140px;
+    }
+}
+
+/* Tablettes : les colonnes se resserrent puis passent l'une sous l'autre */
+@media (max-width: 960px) {
+    .couverture h1 {
+        font-size: 84px;
+    }
+
+    .couverture,
+    .edito,
+    .etats,
+    .colophon-colonnes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .couverture-image {
+        margin-top: 48px;
+    }
+
+    .etat-disparition,
+    .etat-transformation,
+    .etat-emergence {
+        min-height: 0;
+    }
+
+    .sommaire ul {
+        gap: 24px;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    .conteneur,
+    .folio {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .couverture h1 {
+        font-size: 56px;
+        letter-spacing: -1px;
+    }
+
+    .titre-section {
+        font-size: 30px;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    /* Le sommaire passe à la verticale */
+    .sommaire ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .chiffre strong {
+        font-size: 64px;
+    }
+
+    .exergue {
+        font-size: 22px;
+    }
+
+    .couverture-image .tampon {
+        left: 8px;
+    }
+}
+
+/* ---------- 11. Ajouts ---------- */
+
+/* --- Effet « machine à écrire » sur l'étiquette de couverture ---
+   Le texte (30 caractères) est révélé lettre par lettre : la largeur passe
+   de 0 à 31ch (30 lettres + la place du curseur) en 30 « pas » (steps),
+   et une bordure droite imite le curseur. */
+.machine-a-ecrire {
+    display: inline-block;
+    width: 31ch;
+    letter-spacing: 0; /* 1 lettre = 1ch exactement, pour que le calcul tombe juste */
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #D9381E;
+    animation:
+        taper 2.4s steps(30) 0.3s both,
+        curseur 0.8s step-end infinite;
+}
+
+/* --- Apparition progressive des éléments de la couverture --- */
+.apparition {
+    animation: monter 0.9s ease-out both;
+}
+
+/* Chaque élément arrive un peu après le précédent (animation-delay) */
+.couverture h1.apparition {
+    animation-delay: 0.2s;
+}
+
+.couverture .sous-titre.apparition {
+    animation-delay: 0.6s;
+}
+
+.titres-une.apparition {
+    animation-delay: 1s;
+}
+
+.couverture-image.apparition {
+    animation-delay: 0.4s;
+}
+
+/* --- Bandeau défilant de mots-clés, sous le sommaire --- */
+.bandeau {
+    overflow: hidden;
+    border-bottom: 2px solid #1B1A17;
+    background-color: #F2C230;
+}
+
+/* Le texte est écrit deux fois : quand la première moitié est sortie,
+   la seconde est exactement à sa place, d'où une boucle sans saut. */
+.bandeau p {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    padding: 10px 0;
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    letter-spacing: 3px;
+    animation: defiler 40s linear infinite;
+}
+
+.bandeau span {
+    padding-right: 24px;
+}
+
+/* Le bandeau s'arrête quand on le survole */
+.bandeau:hover p {
+    animation-play-state: paused;
+}
+
+/* --- Section « Et en Tunisie ? » : une chronologie horizontale --- */
+.tunisie-intro {
+    max-width: 640px;
+    margin: 0 0 40px 0;
+}
+
+.chronologie {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 4px solid #1B1A17;
+}
+
+.chronologie li {
+    flex: 1;
+    position: relative;
+    padding: 28px 20px 0 0;
+}
+
+/* Un point rouge sur la ligne du temps, posé avec ::before */
+.chronologie li::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #D9381E;
+    border: 3px solid #F2EDE4;
+}
+
+/* Un élément sur deux est décalé vers le bas : rythme irrégulier */
+.chronologie li:nth-child(even) {
+    padding-top: 72px;
+}
+
+.chronologie time {
+    display: block;
+    font-size: 44px;
+    font-style: italic;
+    line-height: 1;
+    color: #1F6F5C;
+}
+
+.chronologie h3 {
+    margin: 8px 0;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.chronologie p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.carte-tunisie {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    background-color: #1B1A17;
+    color: #F2EDE4;
+}
+
+.carte-tunisie .tampon {
+    flex-shrink: 0;
+    border-color: #F2C230;
+    color: #F2C230;
+}
+
+.carte-tunisie p {
+    margin: 0;
+}
+
+@keyframes taper {
+    from {
+        width: 0;
+    }
+}
+
+@keyframes curseur {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes monter {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes defiler {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 960px) {
+    .chronologie {
+        flex-direction: column;
+        border-top: none;
+        border-left: 4px solid #1B1A17;
+        padding-left: 28px;
+    }
+
+    .chronologie li,
+    .chronologie li:nth-child(even) {
+        padding: 0 0 28px 0;
+    }
+
+    .chronologie li::before {
+        top: 4px;
+        left: -40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .machine-a-ecrire {
+        width: auto;
+        white-space: normal;
+        border-right: none;
+        animation: none;
+    }
+
+    .carte-tunisie {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Accessibilité : si l'utilisateur préfère moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

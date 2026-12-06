@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez comment l'intelligence artificielle transforme le travail : métiers en déclin, professions augmentées et nouveaux emplois, avec des exemples en Tunisie.">
+    <title>Main d'Œuvre — L'IA et les métiers</title>
+    <link rel="stylesheet" href="css/style-index.css">
+</head>
+<body>
+
+    <!-- Folio : la ligne d'en-tête d'une page de magazine -->
+    <p class="folio">
+        <span>Main d'Œuvre</span>
+        <span>Revue du travail humain à l'âge des machines</span>
+        <span>N°01 · <time datetime="2026-12">Décembre 2026</time></span>
+    </p>
+
+    <!--  HEADER : la couverture du magazine  -->
+    <header class="couverture conteneur">
+        <div class="couverture-texte">
+            <p class="etiquette"><span class="machine-a-ecrire">Numéro 01 · Dossier spécial IA</span></p>
+            <hgroup>
+                <h1 class="apparition">Main d'<span>Œ</span>uvre</h1>
+                <p class="sous-titre apparition">L'intelligence artificielle est entrée au bureau. <em>Et nous, on fait quoi&nbsp;?</em></p>
+            </hgroup>
+            <ul class="titres-une apparition">
+                <li><span>Ce que la machine sait déjà faire</span> <span>p.&nbsp;01</span></li>
+                <li><span>Travailler à quatre mains</span> <span>p.&nbsp;02</span></li>
+                <li><span>Des métiers qui n'avaient pas de nom</span> <span>p.&nbsp;03</span></li>
+            </ul>
+        </div>
+
+        <figure class="couverture-image apparition">
+            <img src="images/couverture.svg" alt="Illustration : une main humaine corrige au stylo rouge une feuille tapée à la machine intitulée « le futur du travail ».">
+            <figcaption>Illustration de couverture — la machine écrit, l'humain corrige.</figcaption>
+            <p class="annotation">c'est encore nous qui écrivons&nbsp;?</p>
+            <p class="tampon">IA &amp; métiers</p>
+        </figure>
+    </header>
+
+    <!--  NAV : le sommaire, vers les trois catégories  -->
+    <nav class="sommaire" aria-label="Sommaire des trois dossiers">
+        <ul class="conteneur">
+            <li>
+                <a href="html/disparition.html">
+                    <span>Métiers en voie de disparition</span>
+                    <span class="points"></span>
+                    <span class="page">p.01</span>
+                </a>
+            </li>
+            <li>
+                <a href="html/transformation.html">
+                    <span>Métiers en transformation</span>
+                    <span class="points"></span>
+                    <span class="page">p.02</span>
+                </a>
+            </li>
+            <li>
+                <a href="html/emergence.html">
+                    <span>Métiers émergents</span>
+                    <span class="points"></span>
+                    <span class="page">p.03</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Bandeau défilant décoratif (le texte est doublé pour une boucle continue) -->
+    <div class="bandeau" aria-hidden="true">
+        <p><span>SAISIE · STANDARD · GUICHET · CAISSE · DIAGNOSTIC · CODE · TRADUCTION · CONSEIL · PROMPT · ÉTHIQUE · AUDIT · APPRENTISSAGE ·</span><span>SAISIE · STANDARD · GUICHET · CAISSE · DIAGNOSTIC · CODE · TRADUCTION · CONSEIL · PROMPT · ÉTHIQUE · AUDIT · APPRENTISSAGE ·</span></p>
+    </div>
+
+    <main class="conteneur">
+
+        <!--  SECTION 1 : présentation globale (l'éditorial)  -->
+        <section class="edito" id="edito" aria-labelledby="titre-edito">
+            <div class="edito-texte">
+                <h2 class="titre-section" id="titre-edito"><span class="numero">Éditorial —</span> La machine entre au bureau</h2>
+
+                <p class="chapeau">Il y a dix ans, on demandait aux étudiants quel métier ils voulaient faire. Aujourd'hui, une autre question s'invite dans la conversation&nbsp;: <em>ce métier existera-t-il encore quand j'aurai mon diplôme&nbsp;?</em></p>
+
+                <p>L'intelligence artificielle ne se contente plus de calculer. Elle lit des factures, répond au téléphone, repère des anomalies sur une radio, propose du code, traduit un contrat. Elle s'installe dans les gestes ordinaires du travail, souvent sans bruit.</p>
+
+                <p>Faut-il paniquer&nbsp;? Les études les plus sérieuses invitent plutôt à <strong>regarder de près</strong>. L'IA automatise d'abord des <em>tâches</em>, pas des métiers entiers. Certains postes vont reculer, beaucoup vont changer de visage, et d'autres naissent déjà pour répondre à des besoins qui n'existaient pas hier.</p>
+
+                <p class="exergue">L'IA ne remplace pas un métier d'un coup. Elle le grignote tâche par tâche — et c'est là que l'humain choisit sa place.</p>
+
+                <p>Ce numéro vous propose trois dossiers, comme trois états du travail&nbsp;: ce qui s'efface, ce qui se transforme, ce qui apparaît. Avec des chiffres sourcés, des exemples réels et quelques notes dans la marge.</p>
+
+                <!-- Encadré éditorial : quatre notions à distinguer -->
+                <aside class="encadre" aria-labelledby="titre-encadre">
+                    <h3 id="titre-encadre">Quatre mots à ne pas confondre</h3>
+                    <dl>
+                        <div>
+                            <dt>Tâche automatisable</dt>
+                            <dd>Un geste précis qu'une machine sait faire&nbsp;: recopier un montant, trier un courriel.</dd>
+                        </div>
+                        <div>
+                            <dt>Métier en déclin</dt>
+                            <dd>Un métier dont l'essentiel des tâches est automatisable. Il recule, sans forcément disparaître.</dd>
+                        </div>
+                        <div>
+                            <dt>Métier transformé</dt>
+                            <dd>L'humain garde la décision, la machine l'assiste et l'accélère.</dd>
+                        </div>
+                        <div>
+                            <dt>Métier émergent</dt>
+                            <dd>Un poste nouveau, créé par les besoins que l'IA fait naître.</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+
+            <!-- Les chiffres géants, utilisés comme éléments graphiques -->
+            <div class="chiffres">
+                <div class="chiffre">
+                    <strong>1 sur 4</strong>
+                    <p>des emplois dans le monde sont potentiellement <mark>exposés</mark> à l'IA générative. Exposés ne veut pas dire condamnés&nbsp;: la plupart seraient transformés plutôt que supprimés.</p>
+                    <small>Source : OIT et NASK, mai 2025 <a href="#source-1">[1]</a></small>
+                </div>
+                <div class="chiffre">
+                    <strong>170&nbsp;M</strong>
+                    <p>d'emplois créés et 92 millions supprimés d'ici 2030, soit un solde positif de 78 millions. Ces chiffres couvrent toutes les grandes tendances (technologie, transition verte, démographie), pas seulement l'IA.</p>
+                    <small>Source : Forum économique mondial, 2025 <a href="#source-2">[2]</a></small>
+                </div>
+                <div class="chiffre">
+                    <strong>39&nbsp;%</strong>
+                    <p>des compétences actuelles des travailleurs devraient être transformées ou devenir obsolètes entre 2025 et 2030.</p>
+                    <small>Source : Forum économique mondial, 2025 <a href="#source-2">[2]</a></small>
+                </div>
+            </div>
+        </section>
+
+        <hr class="decoupe">
+
+        <!--  SECTION 2 : les trois grandes catégories  -->
+        <section id="etats" aria-labelledby="titre-etats">
+            <h2 class="titre-section" id="titre-etats"><span class="numero">Les dossiers —</span> Trois états du travail</h2>
+            <p class="etats-intro">Hier, aujourd'hui, demain. Chaque dossier suit le même plan&nbsp;: les technologies en cause, des fiches métiers, puis les compétences pour garder sa place.</p>
+
+            <div class="etats">
+                <article class="etat etat-disparition">
+                    <p class="etiquette">Dossier 01 · Hier</p>
+                    <h3>Ce que la machine sait déjà faire</h3>
+                    <p>Saisie, standard téléphonique, guichet&nbsp;: des métiers bâtis sur des gestes répétitifs. Leur recul est probable. Leur disparition totale, elle, reste un pronostic.</p>
+                    <a href="html/disparition.html">Lire le dossier 01</a>
+                    <img src="images/saisie.svg" alt="Illustration : une pile de factures dont un faisceau de lecture extrait automatiquement le montant.">
+                </article>
+
+                <article class="etat etat-transformation">
+                    <p class="etiquette">Dossier 02 · Aujourd'hui</p>
+                    <h3>Travailler à quatre mains</h3>
+                    <p>Le radiologue, la développeuse, le traducteur ne disparaissent pas&nbsp;: ils travaillent avec un nouvel outil qui voit, écrit et propose. La décision reste humaine.</p>
+                    <a href="html/transformation.html">Lire le dossier 02</a>
+                    <img src="images/radio.svg" alt="Illustration : un cliché médical où l'IA encadre une zone suspecte que le radiologue entoure au stylo rouge.">
+                </article>
+
+                <article class="etat etat-emergence">
+                    <p class="etiquette">Dossier 03 · Demain</p>
+                    <h3>Des métiers qui n'avaient pas de nom</h3>
+                    <p>Ingénieur prompt, éthicienne de l'IA, auditeur d'algorithmes&nbsp;: de nouveaux postes apparaissent pour encadrer, contrôler et rendre l'IA utile.</p>
+                    <a href="html/emergence.html">Lire le dossier 03</a>
+                    <img src="images/balance.svg" alt="Illustration : une balance qui pèse les données d'un côté et les droits des personnes de l'autre.">
+                </article>
+            </div>
+        </section>
+
+        <hr class="decoupe">
+
+        <!--  SECTION : l'IA et les métiers en Tunisie  -->
+        <section id="tunisie" aria-labelledby="titre-tunisie">
+            <h2 class="titre-section" id="titre-tunisie"><span class="numero">Zoom —</span> Et en Tunisie&nbsp;?</h2>
+            <p class="tunisie-intro">Le sujet n'est pas réservé à la Silicon Valley. En Tunisie aussi, l'IA crée des entreprises, transforme des services et interroge des secteurs entiers. Cinq dates pour s'en rendre compte.</p>
+
+            <ol class="chronologie">
+                <li>
+                    <time datetime="2014">2014</time>
+                    <h3>Deux start-up naissent</h3>
+                    <p>Karim Beguir et Zohra Slim fondent InstaDeep à Tunis&nbsp;; Karim Jouini et Jihed Othmani lancent Expensya, un logiciel de notes de frais <a href="#source-3">[3]</a> <a href="#source-4">[4]</a>.</p>
+                </li>
+                <li>
+                    <time datetime="2020">2020</time>
+                    <h3>Le premier chatbot bancaire</h3>
+                    <p>Amen Bank lance AmenBot, présenté comme le premier chatbot bancaire 100&nbsp;% tunisien, disponible jour et nuit <a href="#source-5">[5]</a>.</p>
+                </li>
+                <li>
+                    <time datetime="2023-01-10">2023</time>
+                    <h3>Un rachat record</h3>
+                    <p>BioNTech annonce le rachat d'InstaDeep pour un montant pouvant atteindre <mark>562 millions de livres</mark> <a href="#source-3">[3]</a>.</p>
+                </li>
+                <li>
+                    <time datetime="2023-07">2023</time>
+                    <h3>Expensya change de mains</h3>
+                    <p>Le suédois Medius finalise le rachat d'Expensya, qui revendique 700&nbsp;000 utilisateurs dans une centaine de pays <a href="#source-4">[4]</a>.</p>
+                </li>
+                <li>
+                    <time datetime="2023">1&nbsp;181&nbsp;MD</time>
+                    <h3>Les centres d'appels pèsent lourd</h3>
+                    <p>C'est le chiffre d'affaires du secteur en 2023, contre 831 millions de dinars en 2019. Un secteur directement concerné par les agents conversationnels <a href="#source-6">[6]</a>.</p>
+                </li>
+            </ol>
+
+            <div class="carte-tunisie">
+                <p class="tampon">Tunis</p>
+                <p>Les exemples tunisiens sont repérés dans chaque dossier par l'étiquette <strong>TN</strong>.</p>
+            </div>
+        </section>
+
+        <hr class="decoupe">
+
+        <!--  SECTION 3 : le tableau des trois catégories  -->
+        <section id="registre" aria-labelledby="titre-registre">
+            <h2 class="titre-section" id="titre-registre"><span class="numero">Le registre —</span> Les trois catégories en un coup d'œil</h2>
+
+            <div class="table-conteneur">
+                <table class="registre">
+                    <caption>Tableau récapitulatif des trois catégories de métiers étudiées dans ce numéro.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Catégorie</th>
+                            <th scope="col">Ce qui se passe</th>
+                            <th scope="col">Métiers étudiés</th>
+                            <th scope="col">Technologies en cause</th>
+                            <th scope="col">Dossier</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="ligne-disparition">
+                            <th scope="row">Métiers en voie de disparition</th>
+                            <td>La machine prend en charge l'essentiel des tâches répétitives.</td>
+                            <td>Opérateur de saisie, téléconseiller, guichetier de banque, caissier</td>
+                            <td>Lecture automatique de documents, agents conversationnels, banque en ligne, caisses automatiques</td>
+                            <td><a class="lien-dossier" href="html/disparition.html">Ouvrir</a></td>
+                        </tr>
+                        <tr class="ligne-transformation">
+                            <th scope="row">Métiers en transformation</th>
+                            <td>L'humain garde la décision, la machine l'assiste et l'accélère.</td>
+                            <td>Radiologue, développeur web, traducteur, conseiller bancaire</td>
+                            <td>Apprentissage automatique, assistants de code, traduction neuronale</td>
+                            <td><a class="lien-dossier" href="html/transformation.html">Ouvrir</a></td>
+                        </tr>
+                        <tr class="ligne-emergence">
+                            <th scope="row">Métiers émergents</th>
+                            <td>Des besoins nouveaux créent des postes qui n'existaient pas.</td>
+                            <td>Ingénieur prompt, éthicien de l'IA, auditeur d'algorithmes, spécialiste en IA</td>
+                            <td>IA générative, nouvelles règles comme le règlement européen sur l'IA</td>
+                            <td><a class="lien-dossier" href="html/emergence.html">Ouvrir</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <details>
+                <summary>Comment lire ce registre&nbsp;?</summary>
+                <p>Un métier « en voie de disparition » est un métier <strong>à fort risque d'automatisation</strong>, pas un métier déjà mort. Les prévisions reposent sur des enquêtes et des modèles&nbsp;: elles indiquent une tendance, jamais une certitude.</p>
+            </details>
+        </section>
+
+    </main>
+
+    <!--  FOOTER : le colophon, avec les ressources fiables  -->
+    <footer class="colophon">
+        <div class="conteneur">
+            <div class="colophon-colonnes">
+                <div>
+                    <h2>Pour aller plus loin</h2>
+                    <ul>
+                        <li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-2025-update" target="_blank" rel="noopener noreferrer">OIT — Generative AI and jobs: a 2025 update</a></li>
+                        <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">Forum économique mondial — Future of Jobs Report 2025</a></li>
+                        <li><a href="https://oecd.ai/" target="_blank" rel="noopener noreferrer">OCDE — Observatoire des politiques de l'IA</a></li>
+                        <li><a href="https://entreprendre.service-public.gouv.fr/actualites/A18475" target="_blank" rel="noopener noreferrer">Service-public.fr — Le calendrier de l'AI Act</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Sources de ce numéro</h2>
+                    <ol>
+                        <li id="source-1">OIT et NASK, <cite>Generative AI and Jobs: A Refined Global Index of Occupational Exposure</cite>, communiqué du <time datetime="2025-05-20">20 mai 2025</time>. <a href="https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                        <li id="source-2">Forum économique mondial, <cite>The Future of Jobs Report 2025</cite>, <time datetime="2025-01-07">7 janvier 2025</time>. <a href="https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                        <li id="source-3">TechCrunch, « BioNTech acquires Tunisian-born and U.K.-based AI startup InstaDeep for £562M », <time datetime="2023-01-10">10 janvier 2023</time>. <a href="https://techcrunch.com/2023/01/10/biontech-acquires-tunisian-born-and-u-k-based-ai-startup-instadeep-for-562m" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                        <li id="source-4">Maddyness, rachat d'Expensya par Medius, <time datetime="2023-07-26">26 juillet 2023</time>. <a href="https://www.maddyness.com/2023/07/26/fintech-expensya-medius/" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                        <li id="source-5">African Manager, « Amen Bank lance le premier chatbot bancaire intelligent en Tunisie, AmenBot ». <a href="https://africanmanager.com/?p=370685" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                        <li id="source-6">African Manager, « Centres d'appels : un chiffre d'affaires de 1181 MD en 2023 ». <a href="https://africanmanager.com/?p=579492" target="_blank" rel="noopener noreferrer">Lire</a></li>
+                    </ol>
+                </div>
+                <div>
+                    <h2>Crédits</h2>
+                    <ul>
+                        <li>Illustrations&nbsp;: créations originales au format SVG.</li>
+                        <li>Police manuscrite&nbsp;: Caveat, licence libre SIL OFL.</li>
+                        <li>Site réalisé en HTML5 et CSS3.</li>
+                    </ul>
+                    <p class="annotation">écrit par des humains, pour des humains</p>
+                </div>
+            </div>
+            <p class="signature">Main d'Œuvre · N°01 · Mini-projet Programmation Web 1 · <time datetime="2026">2026-2027</time> · Made With Love By : Ksontini Mariem & Segni Mohamed Rayen</p>
+        </div>
+    </footer>
+
+</body>
+</html>
